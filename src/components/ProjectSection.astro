@@ -24,6 +24,7 @@ const { year, projects } = Astro.props;
     grid-auto-rows: minmax(300px, auto);
     margin: 0.5rem;
     justify-content: center;
+    padding-bottom: 2.5rem;
   }
 
   .year-title {
@@ -130,12 +131,12 @@ const { year, projects } = Astro.props;
   }
 </style>
 <div id={year} class="project-year-wrapper">
-  <p class="year-title">
+  <span class="year-title">
     {year}
     <a class="permalink-year" href={`#${year}`}>
       #
     </a>
-  </p>
+  </span>
   <div class="divider"></div>
   <div class="project-container">
     {projects

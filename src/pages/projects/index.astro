@@ -1,14 +1,20 @@
 ---
-import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import FormattedDate from "../../components/FormattedDate.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectSection from "../../components/ProjectSection.astro";
 
-const posts = (await getCollection("projects")).sort(
+const projects = (await getCollection("projects")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const projectsByYear = new Map<string, typeof projects>();
+
+for (const project of projects) {
+  const year = project.data.year;
+  const group = projectsByYear.get(year) ?? [];
+  group.push(project);
+  projectsByYear.set(year, group);
+}
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -29,25 +35,11 @@ const posts = (await getCollection("projects")).sort(
   <main>
     <section>
       <div class="projects-card bg-img-blurred">
-        <!-- {
-          posts.map((post) => (
-            <a href={`/projects/${post.id}/`}>
-              {post.data.thumbnail_url && (
-                <Image
-                  width={720}
-                  height={360}
-                  src={post.data.thumbnail_url}
-                  alt=""
-                />
-              )}
-              <h4 class="title">{post.data.title}</h4>
-              <p class="date">
-                <FormattedDate date={post.data.pubDate} />
-              </p>
-            </a>
-          ))
-        } -->
-        <ProjectSection year="2024" projects={posts} />
+        {[...projectsByYear]
+          .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
+          .map(([year, entries]) => (
+            <ProjectSection year={year} projects={entries} />
+          ))}
       </div>
     </section>
   </main>
