@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import "materialize-css/sass/materialize.scss";
 import "@fontsource/raleway";
 import "material-icons/iconfont/material-icons.css";
 
@@ -13,16 +12,15 @@ interface Props {
 const { year, projects } = Astro.props;
 ---
 
-<script>
-  import "materialize-css";
-</script>
 <style>
   .projects-year-wrapper {
     padding-left: 0.5rem;
   }
+
   .project-container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
     grid-auto-rows: minmax(300px, auto);
     margin: 0.5rem;
     justify-content: center;
@@ -33,6 +31,7 @@ const { year, projects } = Astro.props;
     line-height: 1;
     padding-top: 1.5rem;
   }
+
   .permalink-year {
     font-size: 1.875rem;
     line-height: 2.25rem;
@@ -40,6 +39,12 @@ const { year, projects } = Astro.props;
 
   .card {
     background-color: unset;
+    margin: 0.5rem 0 1rem;
+    border-radius: 2px;
+    box-shadow:
+      0 2px 2px #00000024,
+      0 3px 1px -2px #0000001f,
+      0 1px 5px #00000033;
   }
 
   .card-image {
@@ -53,6 +58,7 @@ const { year, projects } = Astro.props;
     object-fit: cover;
     object-position: top;
     display: block;
+    border-radius: 2px 2px 0 0;
   }
 
   .card-title {
@@ -75,6 +81,14 @@ const { year, projects } = Astro.props;
     background-color: rgba(0, 0, 0, 0.45);
   }
 
+  .card-content p {
+    margin: 0;
+  }
+
+  .card-action a {
+    text-transform: uppercase;
+  }
+
   .card-languages {
     font-weight: bold;
     font-size: 0.9rem;
@@ -87,6 +101,9 @@ const { year, projects } = Astro.props;
   .card-action {
     background-color: rgba(0, 0, 0, 0.35);
     font-size: 0.9rem;
+    padding: 16px 24px;
+    border-top: 1px solid rgb(160 160 160 / 20%);
+    border-radius: 0 0 2px 2px;
   }
 
   @media (min-width: 768px) {
@@ -114,45 +131,46 @@ const { year, projects } = Astro.props;
 </style>
 <div id={year} class="project-year-wrapper">
   <p class="year-title">
-    {year}<a class="permalink-year" href={`#${year}`}>#</a>
+    {year}
+    <a class="permalink-year" href={`#${year}`}>
+      #
+    </a>
   </p>
   <div class="divider"></div>
   <div class="project-container">
-    {
-      projects
-        .sort((a, b) => (a.data.year > b.data.year ? -1 : 1))
-        .map((project, i) => {
-          return (
-            <div>
-              <div class="card project-card">
-                <a href={`/projects/${project.id}`}>
-                  <div class="card-image waves-effect waves-linkColour w-full">
-                    <img
-                      src={
-                        project.data.thumbnail_url.src == ""
-                          ? "/img/projects/unknown.png"
-                          : project.data.thumbnail_url.src
-                      }
-                    />
-                    <span class="card-title backdrop-blur-sm">
-                      {project.data.title}
-                    </span>
-                  </div>
-                </a>
-                <div class="card-content h-full">
-                  <p class="card-description">
-                    <span class="card-languages">Language: </span>
-                    {project.data.languages.join(", ")}
-                  </p>
-                  <p class="card-description">{project.data.description}</p>
+    {projects
+      .sort((a, b) => (a.data.year > b.data.year ? -1 : 1))
+      .map((project, i) => {
+        return (
+          <div>
+            <div class="card project-card">
+              <a href={`/projects/${project.id}`}>
+                <div class="card-image waves-effect waves-linkColour w-full">
+                  <img
+                    src={
+                      project.data.thumbnail_url.src == ""
+                        ? "/img/projects/unknown.png"
+                        : project.data.thumbnail_url.src
+                    }
+                  />
+                  <span class="card-title backdrop-blur-sm">
+                    {project.data.title}
+                  </span>
                 </div>
-                <div class="card-action">
-                  <a href={`/projects/${project.id}`}>Learn more</a>
-                </div>
+              </a>
+              <div class="card-content h-full">
+                <p class="card-description">
+                  <span class="card-languages">Language: </span>
+                  {project.data.languages.join(", ")}
+                </p>
+                <p class="card-description">{project.data.description}</p>
+              </div>
+              <div class="card-action">
+                <a href={`/projects/${project.id}`}>Learn more</a>
               </div>
             </div>
-          );
-        })
-    }
+          </div>
+        );
+      })}
   </div>
 </div>

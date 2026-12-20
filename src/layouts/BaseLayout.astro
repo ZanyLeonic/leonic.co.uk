@@ -3,6 +3,8 @@ import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 
+import "materialize-css/sass/components/_waves.scss";
+
 const images = Object.values(
   import.meta.glob("/src/assets/backgrounds/*.jpg", {
     eager: true,
@@ -22,6 +24,10 @@ const chosenIdx = Math.floor(Math.random() * images.length);
 const { title, description } = Astro.props;
 ---
 
+<script>
+  import "materialize-css/js/waves.js";
+</script>
+
 <style
   is:global
   define:vars={{
@@ -36,6 +42,10 @@ const { title, description } = Astro.props;
   .bg-img-blurred {
     background-image: var(--blurCImage);
     color: white;
+  }
+
+  .btn-flat {
+    padding: 0.5rem;
   }
 </style>
 

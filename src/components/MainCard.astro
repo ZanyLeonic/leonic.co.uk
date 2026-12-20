@@ -3,47 +3,47 @@ import "@fontsource/raleway";
 import "material-icons/iconfont/material-icons.css";
 
 const bio_points = [
-    {
-      "icon": "school",
-      "content": "BSc Computer Science (YINI) @ RHUL",
-      "detail": "First Class Honours"
-    },
-    {
-      "icon": "work",
-      "content": "Cloud Solution Architect ",
-      "detail" : "Microsoft UK"
-    },
-    {
-      "icon": "home",
-      "content": "Blackwater",
-      "detail": "Hampshire, United Kingdom"
-    },
-    {
-      "icon": "mail",
-      "content": "<a href=\"mailto:admin@leonic.co.uk\">admin@leonic.co.uk</a>"
-    }
-  ];
+  {
+    icon: "school",
+    content: "BSc Computer Science (YINI) @ RHUL",
+    detail: "First Class Honours",
+  },
+  {
+    icon: "work",
+    content: "Cloud Solution Architect ",
+    detail: "Microsoft UK",
+  },
+  {
+    icon: "home",
+    content: "Blackwater",
+    detail: "Hampshire, United Kingdom",
+  },
+  {
+    icon: "mail",
+    content: '<a href="mailto:admin@leonic.co.uk">admin@leonic.co.uk</a>',
+  },
+];
 
 const links = [
-    {
-      "title": "Portfolio",
-      "button_text": "View Projects",
-      "url": "/projects",
-      "enabled": true
-    },
-    {
-      "title": "GitHub",
-      "button_text": "ZanyLeonic",
-      "url": "https://github.com/ZanyLeonic",
-      "enabled": true
-    },
-    {
-      "title": "LinkedIn",
-      "button_text": "Leo Durrant",
-      "url": "https://linkedin.com/in/leo-durrant/",
-      "enabled": true
-    }
-  ];
+  {
+    title: "Portfolio",
+    button_text: "View Projects",
+    url: "/projects",
+    enabled: true,
+  },
+  {
+    title: "GitHub",
+    button_text: "ZanyLeonic",
+    url: "https://github.com/ZanyLeonic",
+    enabled: true,
+  },
+  {
+    title: "LinkedIn",
+    button_text: "Leo Durrant",
+    url: "https://linkedin.com/in/leo-durrant/",
+    enabled: true,
+  },
+];
 ---
 
 <style>
@@ -63,14 +63,14 @@ const links = [
     max-width: 100%;
     padding: 0;
     color: #fff !important;
-    text-shadow: .4px .4px .24em #000;
+    text-shadow: 0.4px 0.4px 0.24em #000;
   }
 
   .divider {
     height: 1px;
     overflow: hidden;
     background-color: #e0e0e0;
-    opacity: .2;
+    opacity: 0.2;
     margin-top: 2.5%;
     margin-bottom: 2.5%;
   }
@@ -128,61 +128,64 @@ const links = [
 
   .card-action {
     background-color: inherit;
-    border-top: 1px solid rgba(160,160,160,.2);
+    border-top: 1px solid rgba(160, 160, 160, 0.2);
     position: relative;
     padding: 16px 24px;
   }
 
   .main-card.bg-img-blurred {
-  background-image:
-    linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)),
-    var(--blurCImage);
-}
+    background-image:
+      linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)), var(--blurCImage);
+  }
 </style>
 
 <main>
   <div class="main-card bg-img-blurred">
     <img src="/images/profile.jpg" alt="Leo Durrant" width="460" height="460" />
-    <div class="card-content"> 
-    <h3>Leo Durrant</h3>
-    <div class="divider"></div>
-    <div class="extra-info">
+    <div class="card-content">
+      <h3>Leo Durrant</h3>
+      <div class="divider"></div>
+      <div class="extra-info">
         {bio_points.map((point, i) => {
-            return (
-              <div class="profile-point" key={i}>
-                  <i class="material-icons">{point.icon}</i>
-                  <div>
-                    <span set:html={point.content}></span>
-                    {point.detail != null ? <small class="profile-detail">{point.detail}</small> : ""}
-                  </div>
+          return (
+            <div class="profile-point">
+              <i class="material-icons">{point.icon}</i>
+              <div>
+                <span set:html={point.content} />
+                {point.detail != null ? (
+                  <small class="profile-detail">{point.detail}</small>
+                ) : (
+                  ""
+                )}
               </div>
-            );
-          })}
+            </div>
+          );
+        })}
       </div>
     </div>
     <div class="card-action">
-            <table>
-              <tbody>
-                {links.map((link, i) => {
-                  return (
-                    <tr key={i}>
-                      <td>{link.title}</td>
-                      <td style="float: right !important;">
-                          <a
-                            href={link.url}
-                            class={
-                              "waves-effect waves-linkColour btn-flat" +
-                              (!link.enabled ? " disabled" : "")
-                            }
-                          >
-                            {link.button_text}
-                          </a>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+      <table>
+        <tbody>
+          {links.map((link, i) => {
+            return (
+              <tr>
+                <td>{link.title}</td>
+                <td style="float: right !important;">
+                  <a
+                    href={link.url}
+                    class={
+                      "waves-effect waves-linkColour btn-flat" +
+                      (!link.enabled ? " disabled" : "")
+                    }
+                  >
+                    {link.button_text}
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   </div>
 </main>

@@ -1,11 +1,14 @@
 ---
 import { SITE_TITLE } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
+import "@fontsource/raleway";
 ---
 
 <header class="bg-img-blurred">
   <nav>
-    <h2><a href="/">{SITE_TITLE}</a></h2>
+    <h2>
+      <a href="/">{SITE_TITLE}</a>
+    </h2>
     <div class="internal-links">
       <HeaderLink href="/">Home</HeaderLink>
       <HeaderLink href="/projects">Projects</HeaderLink>
@@ -22,7 +25,8 @@ import HeaderLink from "./HeaderLink.astro";
   }
   h2 {
     margin: 0;
-    font-size: 1em;
+    font-size: 2.1rem;
+    font-weight: 400;
   }
 
   h2 a,
