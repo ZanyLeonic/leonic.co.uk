@@ -1,60 +1,188 @@
 ---
+import "@fontsource/raleway";
+import "material-icons/iconfont/material-icons.css";
 
+const bio_points = [
+    {
+      "icon": "school",
+      "content": "BSc Computer Science (YINI) @ RHUL",
+      "detail": "First Class Honours"
+    },
+    {
+      "icon": "work",
+      "content": "Cloud Solution Architect ",
+      "detail" : "Microsoft UK"
+    },
+    {
+      "icon": "home",
+      "content": "Blackwater",
+      "detail": "Hampshire, United Kingdom"
+    },
+    {
+      "icon": "mail",
+      "content": "<a href=\"mailto:admin@leonic.co.uk\">admin@leonic.co.uk</a>"
+    }
+  ];
+
+const links = [
+    {
+      "title": "Portfolio",
+      "button_text": "View Projects",
+      "url": "/projects",
+      "enabled": true
+    },
+    {
+      "title": "GitHub",
+      "button_text": "ZanyLeonic",
+      "url": "https://github.com/ZanyLeonic",
+      "enabled": true
+    },
+    {
+      "title": "LinkedIn",
+      "button_text": "Leo Durrant",
+      "url": "https://linkedin.com/in/leo-durrant/",
+      "enabled": true
+    }
+  ];
 ---
 
 <style>
+  main {
+    padding-inline: 0;
+  }
+
   @media only screen and (min-width: 721px) {
     .main-card {
       margin-top: 1em;
       margin-bottom: 1em;
     }
   }
+
+  .main-card {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    color: #fff !important;
+    text-shadow: .4px .4px .24em #000;
+  }
+
+  .divider {
+    height: 1px;
+    overflow: hidden;
+    background-color: #e0e0e0;
+    opacity: .2;
+    margin-top: 2.5%;
+    margin-bottom: 2.5%;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .card-content {
+    padding: 24px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .card-content h3 {
+    font-size: 2rem;
+    font-weight: 300;
+  }
+
+  .profile-point {
+    font-size: 1rem;
+    break-after: always;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .profile-detail {
+    display: block;
+    position: relative;
+    padding-inline-start: 1.25rem;
+    font-size: 0.85em;
+  }
+
+  .profile-detail::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.25rem;
+    inset-block-start: 0;
+    inline-size: 0.65rem;
+    block-size: 0.7em;
+    border-inline-start: 1px solid currentColor;
+    border-block-end: 1px solid currentColor;
+    opacity: 0.55;
+  }
+
+  .material-icons {
+    display: inline-flex;
+    vertical-align: top;
+    padding-right: 0.2rem;
+  }
+
+  .card-action {
+    background-color: inherit;
+    border-top: 1px solid rgba(160,160,160,.2);
+    position: relative;
+    padding: 16px 24px;
+  }
+
+  .main-card.bg-img-blurred {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 25%)),
+    var(--blurCImage);
+}
 </style>
 
 <main>
   <div class="main-card bg-img-blurred">
-    <h1>🧑‍🚀 Hello, Astronaut!</h1>
-    <p>
-      Welcome to the official <a href="https://astro.build/">Astro</a> blog starter
-      template. This template serves as a lightweight, minimally-styled starting
-      point for anyone looking to build a personal website, blog, or portfolio with
-      Astro.
-    </p>
-    <p>
-      This template comes with a few integrations already configured in your
-      <code>astro.config.mjs</code> file. You can customize your setup with
-      <a href="https://astro.build/integrations">Astro Integrations</a> to add tools
-      like Tailwind, React, or Vue to your project.
-    </p>
-    <p>Here are a few ideas on how to get started with the template:</p>
-    <ul>
-      <li>Edit this page in <code>src/pages/index.astro</code></li>
-      <li>
-        Edit the site header items in <code>src/components/Header.astro</code>
-      </li>
-      <li>
-        Add your name to the footer in <code>src/components/Footer.astro</code>
-      </li>
-      <li>
-        Check out the included blog posts in <code>src/content/blog/</code>
-      </li>
-      <li>
-        Customize the blog post page layout in <code
-          >src/layouts/BlogPost.astro</code
-        >
-      </li>
-    </ul>
-    <p>
-      Have fun! If you get stuck, remember to
-      <a href="https://docs.astro.build/">read the docs</a>
-      or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-    </p>
-    <p>
-      Looking for a blog template with a bit more personality? Check out
-      <a href="https://github.com/Charca/astro-blog-template"
-        >astro-blog-template</a
-      >
-      by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-    </p>
+    <img src="/images/profile.jpg" alt="Leo Durrant" width="460" height="460" />
+    <div class="card-content"> 
+    <h3>Leo Durrant</h3>
+    <div class="divider"></div>
+    <div class="extra-info">
+        {bio_points.map((point, i) => {
+            return (
+              <div class="profile-point" key={i}>
+                  <i class="material-icons">{point.icon}</i>
+                  <div>
+                    <span set:html={point.content}></span>
+                    {point.detail != null ? <small class="profile-detail">{point.detail}</small> : ""}
+                  </div>
+              </div>
+            );
+          })}
+      </div>
+    </div>
+    <div class="card-action">
+            <table>
+              <tbody>
+                {links.map((link, i) => {
+                  return (
+                    <tr key={i}>
+                      <td>{link.title}</td>
+                      <td style="float: right !important;">
+                          <a
+                            href={link.url}
+                            class={
+                              "waves-effect waves-linkColour btn-flat" +
+                              (!link.enabled ? " disabled" : "")
+                            }
+                          >
+                            {link.button_text}
+                          </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
   </div>
 </main>
