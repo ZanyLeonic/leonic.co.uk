@@ -39,12 +39,25 @@ interface Props {
     const track = frame.querySelector<HTMLElement>(".carousel");
     if (!track) continue;
 
-    frame.querySelector(".prev")?.addEventListener("click", () => {
+    const prev = frame.querySelector<HTMLButtonElement>(".prev");
+    const next = frame.querySelector<HTMLButtonElement>(".next");
+
+    function updateArrows() {
+      const maxScroll = track!.scrollWidth - track!.clientWidth;
+      if (prev) prev.disabled = track!.scrollLeft <= 1;
+      if (next) next.disabled = track!.scrollLeft >= maxScroll - 1;
+    }
+
+    prev?.addEventListener("click", () => {
       track.scrollBy({ left: -track.clientWidth });
     });
-    frame.querySelector(".next")?.addEventListener("click", () => {
+    next?.addEventListener("click", () => {
       track.scrollBy({ left: track.clientWidth });
     });
+
+    track.addEventListener("scroll", updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+    updateArrows();
   }
 </script>
 
@@ -102,6 +115,11 @@ interface Props {
   .prev:hover,
   .next:hover {
     color: var(--base-colour) !important;
+  }
+
+  .prev:disabled,
+  .next:disabled {
+    display: none;
   }
   .carousel-buttons-wrap {
     text-align: center;
