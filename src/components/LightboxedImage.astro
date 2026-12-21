@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import "material-icons/iconfont/material-icons.css";
+
+interface Props {
+  id: number;
+  photoInfo: ImageMetadata;
+}
+
+const { id, photoInfo } = Astro.props;
+---
+
+<style>
+  body:has(dialog:target) {
+    /* Prevent page scrolling when lightbox open (for browsers that support :has()) */
+    position: fixed;
+  }
+
+  a[href^="#lightbox-"] {
+    /* Show 'zoom in' cursor over lightboxed images. */
+    cursor: zoom-in;
+  }
+
+  .lightbox {
+    /* Lightboxes are hidden by-default, but occupy the full screen and top z-index layer when shown. */
+    all: unset;
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background: #333333ba;
+  }
+
+  .lightbox:target {
+    /* If the target of the URL points to the lightbox, it becomes visible. */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox :global(img) {
+    display: block;
+    width: calc(100vw - 2rem);
+    height: calc(100dvh - 2rem);
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .lightbox img {
+    /* Images fill the lightbox. */
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    height: auto;
+    width: auto;
+  }
+</style>
+
+<a id=`thumbnail-${id}` href=`#lightbox-${id}` role="button">
+  <Image
+    src={photoInfo}
+    alt={"Placeholder"}
+    widths={[480, 960, 1600]}
+    sizes="(min-width: 768px) 70vw, 100vw"
+    loading="lazy"
+  />
+</a>
+
+<dialog id=`lightbox-${id}` class="lightbox">
+  <div class="lightbox-container">
+    <div class="lightbox-image">
+      <a href={photoInfo.src} target="_blank">
+        <Image src={photoInfo} alt={"Placeholder"} loading="lazy" />
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script define:vars={{ id }}>
+  const lightbox = document.getElementById(`lightbox-${id}`);
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      window.location.hash = `thumbnail-${id}`;
+    }
+  });
+</script>

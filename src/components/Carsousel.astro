@@ -1,5 +1,6 @@
 ---
-import { Image } from "astro:assets";
+import LightboxedImage from "./LightboxedImage.astro";
+
 const { images } = Astro.props;
 
 interface Props {
@@ -9,14 +10,8 @@ interface Props {
 
 <div class="carousel-frame">
   <div class="carousel">
-    {images.map((img) => (
-      <Image
-        src={img}
-        alt={"Placeholder"}
-        widths={[480, 960, 1600]}
-        sizes="(min-width: 768px) 70vw, 100vw"
-        loading="lazy"
-      />
+    {images.map((img, i) => (
+      <LightboxedImage id={i} photoInfo={img} />
     ))}
   </div>
   {images.length > 1 && (
@@ -59,6 +54,11 @@ interface Props {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
+  }
+  .carousel > :global(a) {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
   }
   .carousel :global(img) {
     flex: 0 0 100%;
